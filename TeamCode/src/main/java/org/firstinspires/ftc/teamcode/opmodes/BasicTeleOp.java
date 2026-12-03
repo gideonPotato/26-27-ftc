@@ -19,8 +19,6 @@ public class BasicTeleOp extends LinearOpMode {
         waitForStart();
         if (isStopRequested()) return;
 
-        Scheduler.schedule(robot.teleopRun());
-
         while (opModeIsActive()) {
             Scheduler.execute();
         }
