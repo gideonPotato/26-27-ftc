@@ -151,8 +151,7 @@ public class manualControl extends LinearOpMode {
         telemetry.clear();
         telemetry.addData("pidvalue", PIDValue);
         double targetVelocity = PIDValue + Math.abs(flywheelVelocity);
-//        flywheelMotor.setVelocity(targetVelocity);
-        flywheelMotor.setPower(PIDValue);
+        flywheelMotor.setVelocity(1700); // this is the speed we found works
         telemetry.addData("flywheel speed", flywheelMotor.getVelocity());
         telemetry.addData("target speed", targetVelocity);
         telemetry.addData("error", targetVelocity - flywheelMotor.getVelocity());
