@@ -8,6 +8,7 @@ import com.pedropathing.math.Pose;
 import com.qualcomm.hardware.rev.RevTouchSensor;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
@@ -30,6 +31,10 @@ public class Turret {
     public Turret(HardwareMap hardwareMap, GoalTracker goalTracker, Follower follower, BallCountClass ballCounter, Telemetry telemetry){
         motor = hardwareMap.get(DcMotorEx.class, DeviceNames.turretMotor);
         motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        motor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        motor.setTargetPosition(0);
+        motor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+        motor.setDirection(DcMotorSimple.Direction.REVERSE);
         leftLimit = hardwareMap.get(RevTouchSensor.class, DeviceNames.leftTurretLimitSwitch);
         rightLimit = hardwareMap.get(RevTouchSensor.class, DeviceNames.rightTurretLimitSwitch);
         this.goalTracker = goalTracker;
@@ -50,10 +55,13 @@ public class Turret {
 
     private double getTargetAngle() {
         Pose goal = goalTracker.goal;
+//        telemetry.addData("goal", goal);
         Pose robot = follower.pose();
+//        telemetry.addData("robot pose", robot);
         double x = goal.x() - robot.x();
         double y = goal.y() - robot.y();
         double absoluteHeading = Math.atan2(y, x);
+//        telemetry.update();
         return Math.toDegrees(absoluteHeading - robot.heading());
     }
 
@@ -66,9 +74,9 @@ public class Turret {
         // TODO: MAKE IT SO WE UTILIZE ALL OF THE TURRET'S RANGE OF MOVEMENT
         // this^ will probably require the usage of the follower and ball counter to check whether we're near the goal and are full
 
-        // basic resetting to 0 if we don't have balls or if we're between the goals
-        if (ballCounter.balls == 0) return 0;
-        if (follower.pose().y() > 60 && follower.pose().y() < 96) return 0;
+        // basic resetting to 0 if we don't have balls or if we're between the goals (commented for now because yeah)
+//        if (ballCounter.balls == 0) return 0;
+//        if (follower.pose().y() > 60 && follower.pose().y() < 96) return 0;
 
         int targetTicks = turretDegreesToEncoderTicks(targetAngle);
         return targetTicks;
@@ -76,15 +84,8 @@ public class Turret {
 
     private void runTurret(int ticks) {
         // TODO: STOP USING THE SDK RUN TO POSITION, REPLACE WITH A PROPER PID SYSTEM
-        if (!SubsystemConstants.debug) {
             motor.setTargetPosition(ticks);
             motor.setVelocity(SubsystemConstants.turretRunSpeed);
-        } else {
-            telemetry.addData("turret target position", ticks);
-            telemetry.addData("turret target angle", encoderTicksToTurretDegrees(ticks));
-            telemetry.addData("turret current position", motor.getCurrentPosition());
-            telemetry.addData("turret current angle", encoderTicksToTurretDegrees(motor.getCurrentPosition()));
-        }
     }
 
     private Command getHomePoint(boolean left){

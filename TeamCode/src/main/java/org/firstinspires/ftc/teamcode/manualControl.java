@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode;
 
+import com.bylazar.configurables.annotations.Configurable;
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.ManualDrive;
@@ -14,8 +15,11 @@ import com.pedropathing.follower.Follower;
 
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.pedro.procedures.PinpointTuner;
+import org.firstinspires.ftc.teamcode.robot.RobotConstants;
 
 @TeleOp
+@Configurable
 public class manualControl extends LinearOpMode {
 
     // variables(?)
@@ -36,12 +40,11 @@ public class manualControl extends LinearOpMode {
 
     // pid variables
     // Tuning values
-    double p = 0.2;
-    double i = 0.01;
-    double d = 0.1;
+    public static double p = 0.2;
+    public static double i = 0.0;
+    public static double d = 0.1;
 
     // others
-
     double iv = 0;
     double pv = 0;
     double dv = 0;
@@ -59,9 +62,9 @@ public class manualControl extends LinearOpMode {
     double blockerClosed = 0.45;
     double blockerOpen = 0.55; //both of these set to smaller values to hopefully not break things
 
-    double servoRangesPerHoodDegree = 0; // currently set to 0 so it won't move until we get an actually correct value set
-    double encoderTicksPerTurretDegree = -2.96; // this is negative because a positive encoder tick gives a negative turret degree
-    double encoderTicksPerFlywheelCircumferenceInch = 3.14606;
+    double servoRangesPerHoodDegree = RobotConstants.Conversions.servoRangesPerHoodDegree; // currently set to 0 so it won't move until we get an actually correct value set
+    double encoderTicksPerTurretDegree = RobotConstants.Conversions.encoderTicksPerTurretDegree; // this is negative because a positive encoder tick gives a negative turret degree
+    double encoderTicksPerFlywheelCircumferenceInch = RobotConstants.Conversions.encoderTicksPerFlywheelInch;
 
     Alliance currentAlliance = Alliance.red;
 
@@ -88,11 +91,11 @@ public class manualControl extends LinearOpMode {
 
     // functions
     private void moveHood(double angle) {
-        if (angle >= 5 && angle <= 20) { // check that this is within bounds (this is degrees forward from vertical)
+//        if (angle >= 5 && angle <= 20) { // check that this is within bounds (this is degrees forward from vertical)
             double servoPos = angle * servoRangesPerHoodDegree;
-            leftHood.setPosition(servoPos);
+//            leftHood.setPosition(servoPos);
             rightHood.setPosition(-servoPos);
-        }
+//        }
     }
 
     private void moveTurret(double angle) {
@@ -104,9 +107,9 @@ public class manualControl extends LinearOpMode {
         telemetry.addData("current ticks", currentTicks);
         telemetry.addData("current relative turret angle", currentAngle);
         telemetry.addData("current error", error);
-        turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
         turretMotor.setTargetPosition((int) target);
-        turretMotor.setVelocity(3000);
+        turretMotor.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+        turretMotor.setVelocity(RobotConstants.SubsystemConstants.turretRunSpeed);
     }
 
     private Pose getCurrentTarget() { // copied from what was at the time redTeleop.java, which may or may not exist by the time you read this
@@ -145,8 +148,14 @@ public class manualControl extends LinearOpMode {
         double exitVelocity = vertexY / vertexX - .5 * g * vertexX;
         int flywheelVelocity = (int) (exitVelocity * encoderTicksPerFlywheelCircumferenceInch); // in/s * ticks/in = ticks/s which i think is what we want
         double PIDValue = PIDLoop(flywheelVelocity, flywheelMotor.getVelocity());
-        double targetVelocity = PIDValue + Math.abs(flywheelVelocity) * .8;
-        flywheelMotor.setVelocity(targetVelocity);
+        telemetry.clear();
+        telemetry.addData("pidvalue", PIDValue);
+        double targetVelocity = PIDValue + Math.abs(flywheelVelocity);
+//        flywheelMotor.setVelocity(targetVelocity);
+        flywheelMotor.setPower(PIDValue);
+        telemetry.addData("flywheel speed", flywheelMotor.getVelocity());
+        telemetry.addData("target speed", targetVelocity);
+        telemetry.addData("error", targetVelocity - flywheelMotor.getVelocity());
 
         // ax^2+bx is our parabola, so 2ax+b should be its derivative
         // at the origin (also where we launch from) the derivative is 2a(0)+b -> b
@@ -219,8 +228,8 @@ public class manualControl extends LinearOpMode {
         turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         turretMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
-        leftHood = hardwareMap.get(Servo.class, "left");
-        rightHood = hardwareMap.get(Servo.class, "right");
+        leftHood = hardwareMap.get(Servo.class, RobotConstants.DeviceNames.leftHoodServo);
+        rightHood = hardwareMap.get(Servo.class, RobotConstants.DeviceNames.rightHoodServo);
 
         blockerServo = hardwareMap.get(Servo.class, "blocker");
 
@@ -237,9 +246,9 @@ public class manualControl extends LinearOpMode {
             runTurret();
             setTrajectory();
 
-            telemetry.addData("x", robotPose.x());
-            telemetry.addData("y", robotPose.y());
-            telemetry.addData("heading", robotPose.heading());
+//            telemetry.addData("x", robotPose.x());
+//            telemetry.addData("y", robotPose.y());
+//            telemetry.addData("heading", robotPose.heading());
 
             telemetry.update();
         }

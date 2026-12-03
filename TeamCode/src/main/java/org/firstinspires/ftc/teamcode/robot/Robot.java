@@ -41,7 +41,7 @@ public class Robot {
         this.flywheel = new Flywheel(hardwareMap, ballCounter, follower, goalTracker, telemetry);
 
         // TEMPORARY
-        follower.setPose(new Pose(0,0,0));
+        follower.setPose(new Pose(1,1,0));
         follower.update();
         updateTelemetry = Commands.instant(telemetry::update);
     }
@@ -49,7 +49,7 @@ public class Robot {
 
 
     public Command teleopInstants() {
-        return Groups.sequential(
+        return Groups.loop(
                 Groups.parallel(
                     drivetrain.update,
                     transfer.countBalls(),
@@ -59,17 +59,16 @@ public class Robot {
                     lynxHandler.update,
 
                     drivetrain.driveWithPowers(inputs.driveForward(), inputs.driveLateral(), inputs.driveAngular()),
-                    intake.runIntake,
-                    transfer.runTransfer,
-                    turret.runTurret,
-                    flywheel.runTurret
-                ),
-                updateTelemetry
+//                    intake.runIntake,
+//                    transfer.runTransfer,
+                    turret.runTurret
+//                    flywheel.runTurret
+                )
         );
     }
 
     public Command teleopRun() {
-        return Groups.loop(teleopInstants());
+        return teleopInstants();
     }
 
     public Command homeTurret() {
