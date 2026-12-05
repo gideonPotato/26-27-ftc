@@ -70,6 +70,8 @@ public class RobotConstants {
         public static Pose redScoring = new Pose(60, 94);
         public static Pose blueAudience = new Pose(89, 50);
         public static Pose blueScoring = new Pose(89, 94);
+
+        public static Pose startPose = new Pose(6.8, 8.9, Math.toRadians(90));
     }
 
     public enum Alliance {
