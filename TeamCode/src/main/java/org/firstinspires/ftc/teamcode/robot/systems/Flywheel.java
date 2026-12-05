@@ -5,6 +5,7 @@ import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.commands.Commands;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
@@ -27,6 +28,7 @@ public class Flywheel {
 
     public Flywheel(HardwareMap hardwareMap, BallCountClass ballCounter, Follower follower, GoalTracker goalTracker, Telemetry telemetry) {
         motor = hardwareMap.get(DcMotorEx.class, DeviceNames.flywheelMotor);
+        motor.setDirection(DcMotorSimple.Direction.REVERSE);
         left = hardwareMap.get(Servo.class, DeviceNames.leftHoodServo);
         right = hardwareMap.get(Servo.class, DeviceNames.rightHoodServo);
         this.ballCounter = ballCounter;
@@ -59,12 +61,7 @@ public class Flywheel {
     private void runFlywheel(double tangentialSpeed) {
         int ticks = tangentialSpeedToFlywheelTicks(tangentialSpeed);
         // TODO: IMPLEMENT PID CONTROLLER HERE
-        if (!SubsystemConstants.debug) {
-            motor.setVelocity(ticks);
-        } else {
-            telemetry.addData("flywheel ticks", ticks);
-            telemetry.addData("flywheel velocity", tangentialSpeed);
-        }
+        motor.setVelocity(ticks);
     }
 
     private double getHorizontalTargetDistance(){
@@ -130,6 +127,7 @@ public class Flywheel {
             double vertexX = getVertexX(a, b);
             double vertexY = getVertexY(vertexX, a, b);
             targetFlywheelVelocity = getTargetVelocity(vertexX, vertexY);
+            targetFlywheelVelocity *= 100;
             runFlywheel(targetFlywheelVelocity);
 
             double hoodAngle = getHoodAngle(b);

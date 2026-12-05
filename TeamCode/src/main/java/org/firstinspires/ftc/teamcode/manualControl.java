@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode;
 
+import com.bylazar.configurables.annotations.Configurable;
 import static com.pedropathing.api.Paths.line;
 
 import com.pedropathing.api.PoseFactory;
@@ -21,8 +22,10 @@ import com.pedropathing.follower.Follower;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.robot.RobotConstants.*;
+import org.firstinspires.ftc.teamcode.robot.RobotConstants;
 
 @TeleOp
+@Configurable
 public class manualControl extends LinearOpMode {
 
     // variables(?)
@@ -46,12 +49,11 @@ public class manualControl extends LinearOpMode {
 
     // pid variables
     // Tuning values
-    double p = 0.2;
-    double i = 0.01;
-    double d = 0.1;
+    public static double p = 0.2;
+    public static double i = 0.0;
+    public static double d = 0.1;
 
     // others
-
     double iv = 0;
     double pv = 0;
     double dv = 0;
@@ -69,9 +71,9 @@ public class manualControl extends LinearOpMode {
     double blockerClosed = 0.45;
     double blockerOpen = 0.70; //both of these set to smaller values to hopefully not break things
 
-    double servoRangesPerHoodDegree = 0; // currently set to 0 so it won't move until we get an actually correct value set
-    double encoderTicksPerTurretDegree = -2.96; // this is negative because a positive encoder tick gives a negative turret degree
-    double encoderTicksPerFlywheelCircumferenceInch = 3.14606;
+    double servoRangesPerHoodDegree = RobotConstants.Conversions.servoRangesPerHoodDegree; // currently set to 0 so it won't move until we get an actually correct value set
+    double encoderTicksPerTurretDegree = RobotConstants.Conversions.encoderTicksPerTurretDegree; // this is negative because a positive encoder tick gives a negative turret degree
+    double encoderTicksPerFlywheelCircumferenceInch = RobotConstants.Conversions.encoderTicksPerFlywheelInch;
 
     Alliance currentAlliance = Alliance.red;
 
@@ -98,11 +100,11 @@ public class manualControl extends LinearOpMode {
 
     // functions
     private void moveHood(double angle) {
-        if (angle >= 5 && angle <= 20) { // check that this is within bounds (this is degrees forward from vertical)
+//        if (angle >= 5 && angle <= 20) { // check that this is within bounds (this is degrees forward from vertical)
             double servoPos = angle * servoRangesPerHoodDegree;
             leftHood.setPosition(servoPos);
             rightHood.setPosition(-servoPos);
-        }
+//        }
     }
 
     private void moveTurret(double angle) {
@@ -234,7 +236,6 @@ public class manualControl extends LinearOpMode {
         } else transferMotor.setPower(0);
 
         blockerServo.setPosition((shouldLaunch()) ? blockerOpen : blockerClosed); // (bool) ? thing1 : thing2 is equivalent to if (bool) { thing1 } else { thing2 }
-
     }
 
     private double PIDLoop(double targetVelocity, double realVelocity) {
@@ -289,9 +290,9 @@ public class manualControl extends LinearOpMode {
             runTurret();
             setTrajectory();
 
-            telemetry.addData("x", robotPose.x());
-            telemetry.addData("y", robotPose.y());
-            telemetry.addData("heading", robotPose.heading());
+//            telemetry.addData("x", robotPose.x());
+//            telemetry.addData("y", robotPose.y());
+//            telemetry.addData("heading", robotPose.heading());
 
             telemetry.update();
         }
