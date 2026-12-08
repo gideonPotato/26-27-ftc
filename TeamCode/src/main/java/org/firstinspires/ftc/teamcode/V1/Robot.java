@@ -9,15 +9,15 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.firstinspires.ftc.teamcode.V1.BallCountClass;
-import org.firstinspires.ftc.teamcode.V1.Drivetrain;
-import org.firstinspires.ftc.teamcode.V1.Flywheel;
-import org.firstinspires.ftc.teamcode.V1.GoalTracker;
-import org.firstinspires.ftc.teamcode.V1.InputHandler;
-import org.firstinspires.ftc.teamcode.V1.Intake;
-import org.firstinspires.ftc.teamcode.V1.LynxHandler;
-import org.firstinspires.ftc.teamcode.V1.Transfer;
-import org.firstinspires.ftc.teamcode.V1.Turret;
+import org.firstinspires.ftc.teamcode.V1.robot.systems.BallCountClass;
+import org.firstinspires.ftc.teamcode.V1.robot.systems.Drivetrain;
+import org.firstinspires.ftc.teamcode.V1.robot.systems.Flywheel;
+import org.firstinspires.ftc.teamcode.V1.robot.systems.GoalTracker;
+import org.firstinspires.ftc.teamcode.V1.robot.systems.InputHandler;
+import org.firstinspires.ftc.teamcode.V1.robot.systems.Intake;
+import org.firstinspires.ftc.teamcode.V1.robot.systems.LynxHandler;
+import org.firstinspires.ftc.teamcode.V1.robot.systems.Transfer;
+import org.firstinspires.ftc.teamcode.V1.robot.systems.Turret;
 import org.firstinspires.ftc.teamcode.V1.robot.RobotConstants.*;
 
 public class Robot {
