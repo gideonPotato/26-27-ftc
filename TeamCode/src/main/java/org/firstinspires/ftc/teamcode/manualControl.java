@@ -21,8 +21,8 @@ import com.pedropathing.follower.Follower;
 
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
-import org.firstinspires.ftc.teamcode.robot.RobotConstants.*;
-import org.firstinspires.ftc.teamcode.robot.RobotConstants;
+import org.firstinspires.ftc.teamcode.V1.robot.RobotConstants.*;
+import org.firstinspires.ftc.teamcode.V1.robot.RobotConstants;
 
 @TeleOp
 @Configurable

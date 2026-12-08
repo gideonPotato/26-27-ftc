@@ -5,8 +5,8 @@ import com.qualcomm.hardware.rev.RevTouchSensor;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.robot.Robot;
-import org.firstinspires.ftc.teamcode.robot.RobotConstants;
+import org.firstinspires.ftc.teamcode.V1.robot.Robot;
+import org.firstinspires.ftc.teamcode.V1.robot.RobotConstants;
 
 @TeleOp
 public class HomeTurret extends LinearOpMode {

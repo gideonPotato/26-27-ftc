@@ -1,14 +1,13 @@
-package org.firstinspires.ftc.teamcode.robot.systems;
+package org.firstinspires.ftc.teamcode.V1;
 
 
 
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.commands.Commands;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
-import org.firstinspires.ftc.teamcode.robot.RobotConstants.*;
+import org.firstinspires.ftc.teamcode.V1.robot.RobotConstants.*;
 
 public class Intake {
     private final DcMotorEx motor;

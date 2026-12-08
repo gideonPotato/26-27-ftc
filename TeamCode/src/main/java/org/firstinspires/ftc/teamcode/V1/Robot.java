@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.robot;
+package org.firstinspires.ftc.teamcode.V1.robot;
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
@@ -9,8 +9,16 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.firstinspires.ftc.teamcode.robot.RobotConstants.*;
-import org.firstinspires.ftc.teamcode.robot.systems.*;
+import org.firstinspires.ftc.teamcode.V1.BallCountClass;
+import org.firstinspires.ftc.teamcode.V1.Drivetrain;
+import org.firstinspires.ftc.teamcode.V1.Flywheel;
+import org.firstinspires.ftc.teamcode.V1.GoalTracker;
+import org.firstinspires.ftc.teamcode.V1.InputHandler;
+import org.firstinspires.ftc.teamcode.V1.Intake;
+import org.firstinspires.ftc.teamcode.V1.LynxHandler;
+import org.firstinspires.ftc.teamcode.V1.Transfer;
+import org.firstinspires.ftc.teamcode.V1.Turret;
+import org.firstinspires.ftc.teamcode.V1.robot.RobotConstants.*;
 
 public class Robot {
 

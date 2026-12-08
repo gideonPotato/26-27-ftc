@@ -1,11 +1,11 @@
-package org.firstinspires.ftc.teamcode.robot.systems;
+package org.firstinspires.ftc.teamcode.V1;
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.commands.Commands;
 import com.pedropathing.math.Pose;
 
-import org.firstinspires.ftc.teamcode.robot.RobotConstants.*;
+import org.firstinspires.ftc.teamcode.V1.robot.RobotConstants.*;
 
 public class GoalTracker {
     private final Follower follower;
@@ -22,5 +22,10 @@ public class GoalTracker {
             if (alliance == Alliance.BLUE) goal = Poses.blueAudience; else goal = Poses.redAudience;
         } else if (alliance == Alliance.BLUE) goal = Poses.blueScoring; else goal = Poses.redScoring;
     }
+
+    public Pose getGoal(){
+        return goal;
+    }
+
     public Command updateGoal = Commands.instant(this::updateGoal);
 }
