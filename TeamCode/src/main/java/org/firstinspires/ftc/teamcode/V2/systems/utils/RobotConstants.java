@@ -46,6 +46,9 @@ public class RobotConstants {
         public static double flywheelKD = 0;
         public static double flywheelKF = 0;
 
+        public static double maxHoodServoPosition = .75;
+        public static double minHoodServoPosition = .25;
+
         // sensors
         public static double beamBreakDistance = 5; // this should be a value between what the distance sensor reads with no ball, and what it reads with a ball, in millimeters
 

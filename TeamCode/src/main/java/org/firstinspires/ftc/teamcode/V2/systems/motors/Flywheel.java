@@ -19,6 +19,7 @@ public class Flywheel {
     private final PIDController controller;
 
     private double hoodPosition;
+    private double wheelVelocity;
 
     public Flywheel(HardwareMap hardwareMap, GoalTracker goalTracker){
         motor = hardwareMap.get(DcMotorEx.class, DeviceNames.flywheelMotor);
@@ -64,6 +65,15 @@ public class Flywheel {
         double vertexX = -b / 2*a;
         double vertexY = a*Math.pow(vertexX, 2) + b*vertexX;
         double verticalVelocity = Math.sqrt(2 * TrajectoryParams.gravity * vertexY);
-
+        double totalVelocity = verticalVelocity / Math.sin(hoodRadians);
+        wheelVelocity = Conversions.inchesToFlywheelTicks(totalVelocity);
+        if (hoodPosition > SubsystemConstants.maxHoodServoPosition) {
+            // add logic to adjust TrajecoryParams.finalSlope accordingly here
+            telemetry.addLine("hood can't go that far, is more than " + SubsystemConstants.maxHoodServoPosition);
+        } else if (hoodPosition < SubsystemConstants.minHoodServoPosition) {
+            // same as above
+            telemetry.addLine("hood can't go that far, is less than " + SubsystemConstants.minHoodServoPosition);
+        }
+        telemetry.update();
     }
 }
