@@ -28,8 +28,8 @@ public final class GoalTracker {
         double x = robotPose.x();
         double y = robotPose.y();
         double angle = robotPose.heading();
-        x += TrajectoryParams.turretForwardsOffset*Math.cos(angle);
-        y += TrajectoryParams.turretForwardsOffset*Math.sin(angle);
+        x += TrajectoryParams.turretForwardsOffset*Math.cos(angle) + TrajectoryParams.turretLateralOffset*Math.sin(angle);
+        y += TrajectoryParams.turretForwardsOffset*Math.sin(angle) + TrajectoryParams.turretLateralOffset*Math.cos(angle);
         return new Pose(x, y);
     }
 

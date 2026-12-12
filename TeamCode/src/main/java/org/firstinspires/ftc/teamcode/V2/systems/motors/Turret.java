@@ -11,8 +11,6 @@ import org.firstinspires.ftc.teamcode.V2.systems.utils.GoalTracker;
 import org.firstinspires.ftc.teamcode.V2.systems.utils.PIDController;
 import org.firstinspires.ftc.teamcode.V2.systems.utils.RobotConstants.*;
 
-import java.util.List;
-
 public class Turret {
     private final DcMotorEx motor;
     private final GoalTracker goalTracker;
@@ -23,6 +21,7 @@ public class Turret {
         motor = hardwareMap.get(DcMotorEx.class, DeviceNames.turretMotor);
         // todo: home/reset encoder here
         controller = new PIDController(SubsystemConstants.turretKP, SubsystemConstants.turretKI, SubsystemConstants.turretKD, SubsystemConstants.turretKF, hardwareMap);
+        motor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
     }
 
@@ -37,7 +36,7 @@ public class Turret {
         Pose targetPose = goalTracker.getGoalPose();
         double xOffset = targetPose.x() - turretPose.x();
         double yOffset = targetPose.y() - turretPose.y();
-        return Math.atan2(xOffset, yOffset);
+        return Math.atan2(yOffset, xOffset);
     }
 
     private double getRelativeRadiansFromAbsolute(double angle){
@@ -53,6 +52,7 @@ public class Turret {
         int currentPos = motor.getCurrentPosition();
         int error = ticks - currentPos;
         double power = controller.returnPower(error);
+        motor.setPower(power);
 
     }
 

@@ -1,7 +1,5 @@
 package org.firstinspires.ftc.teamcode.V2.systems.motors;
 
-import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry;
-
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.commands.Commands;
 import com.pedropathing.math.Pose;
@@ -13,8 +11,9 @@ import org.firstinspires.ftc.teamcode.V2.systems.utils.GoalTracker;
 import org.firstinspires.ftc.teamcode.V2.systems.utils.PIDController;
 import org.firstinspires.ftc.teamcode.V2.systems.utils.RobotConstants.*;
 
-public class Flywheel {
-    private final DcMotorEx motor;
+public class Launcher {
+    public final DcMotorEx motor;
+    // make this private once you have it tuned
     private final GoalTracker goalTracker;
     private final PIDController controller;
     private final Servo leftServo, rightServo;
@@ -23,7 +22,7 @@ public class Flywheel {
     private double wheelVelocity;
 
 
-    public Flywheel(HardwareMap hardwareMap, GoalTracker goalTracker){
+    public Launcher(HardwareMap hardwareMap, GoalTracker goalTracker){
         motor = hardwareMap.get(DcMotorEx.class, DeviceNames.flywheelMotor);
         leftServo = hardwareMap.get(Servo.class, DeviceNames.leftHoodServo);
         rightServo = hardwareMap.get(Servo.class, DeviceNames.rightHoodServo);
@@ -71,13 +70,10 @@ public class Flywheel {
         wheelVelocity = Conversions.inchesToFlywheelTicks(totalVelocity);
         if (hoodPosition > SubsystemConstants.maxHoodServoPosition) {
             // add logic to adjust TrajecoryParams.finalSlope accordingly here
-            telemetry.addLine("hood can't go that far, is more than " + SubsystemConstants.maxHoodServoPosition);
         } else if (hoodPosition < SubsystemConstants.minHoodServoPosition) {
             // same as above
-            telemetry.addLine("hood can't go that far, is less than " + SubsystemConstants.minHoodServoPosition);
         }
         actuateMotors();
-        telemetry.update();
     }
 
     private void actuateMotors(){
@@ -87,6 +83,8 @@ public class Flywheel {
         leftServo.setPosition(hoodPosition);
         rightServo.setPosition(1 - hoodPosition);
     }
+
+    // TODO: flywheel rpm needs to be used to count balls as they exit
 
     public Command runLauncher = Commands.infinite(this::getFlywheelSpeedAndAngleAndAlsoRunThingsThisNameIsFarTooLong);
 

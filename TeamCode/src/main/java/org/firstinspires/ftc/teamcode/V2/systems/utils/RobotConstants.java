@@ -27,7 +27,7 @@ public class RobotConstants {
         public static double intakeIn = 1;
         public static double intakeOut = -1;
         public static double intakeHold = 0;
-        public static double intakeIdle = -.25;
+        public static double intakeIdle = -0/*.25*/;
 
         public static double transferIn = 1;
         public static double transferHold = 0;
@@ -35,16 +35,16 @@ public class RobotConstants {
 
         public static double turretHomePower = 0.02;
         public static int turretRunSpeed = 5000;
-        public static double turretKP = 0;
+        public static double turretKP = 0.0015;
         public static double turretKI = 0;
-        public static double turretKD = 0;
+        public static double turretKD = 0.00004;
         public static double turretKF = 0; // keep this 0, we don't want a constant power being applied
 
         public static double flywheelSpeedDipTolerance = 100;
-        public static double flywheelKP = 0;
+        public static double flywheelKP = 0.001;
         public static double flywheelKI = 0;
         public static double flywheelKD = 0;
-        public static double flywheelKF = 0;
+        public static double flywheelKF = 0.0051;
 
         public static double maxHoodServoPosition = .75;
         public static double minHoodServoPosition = .25;
@@ -55,10 +55,9 @@ public class RobotConstants {
         public static int maxBalls = 4;
     }
 
-    @Configurable
     public static class Conversions {
         private static final double encoderTicksPerTurretDegree = -2.96;
-        private static final double encoderTicksPerTurretRadian = Math.toRadians(encoderTicksPerTurretDegree);
+        private static final double encoderTicksPerTurretRadian = Math.toDegrees(encoderTicksPerTurretDegree);
         private static final double servoRangesPerHoodRadian = 0; // i lost the value and don't feel like recalculating it :p      also see hoodServoOffset
         private static final double encoderTicksPerFlywheelInch = 3.14606; // this isn't pi, but it's oddly close
         private static final double hoodServoOffset = 0; // i think this is needed, because 0 on the servos is not straight up
@@ -83,7 +82,7 @@ public class RobotConstants {
 
         public static double turretHeight = 10;
         public static double targetHeight = 59; // this is what i had on desmos, i don't really trust it
-        public static double turretForwardsOffset = -1; // distance the turret is forward from the center of rotation of the robot
+        public static double turretForwardsOffset = -3.25; // distance the turret is forward from the center of rotation of the robot
         public static double turretLateralOffset = 0; // same, but sideways (we shouldn't need to set this to something other than zero unless we move the turret)
 
         public static double gravity = 385.8268; // in inches/sec^2
