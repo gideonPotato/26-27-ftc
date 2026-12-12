@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.V1.robot.systems.Robot;
 import org.firstinspires.ftc.teamcode.V1.robot.RobotConstants;
 
-@TeleOp
+//@TeleOp
 public class HomeTurret extends LinearOpMode {
 
     @Override
