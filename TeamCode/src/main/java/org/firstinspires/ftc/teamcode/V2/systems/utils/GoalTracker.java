@@ -8,7 +8,7 @@ import org.firstinspires.ftc.teamcode.V1.robot.RobotConstants;
 import org.firstinspires.ftc.teamcode.V2.systems.utils.RobotConstants.Alliance;
 import org.firstinspires.ftc.teamcode.V2.systems.Drivetrain;
 
-public class GoalTracker {
+public final class GoalTracker {
     Drivetrain drivetrain;
     Alliance alliance;
     Pose goal;
@@ -18,12 +18,20 @@ public class GoalTracker {
         this.alliance = alliance;
     }
 
-    private Pose getRobotPose(){
-        return drivetrain.getRobotPose();
-    }
+    public Pose getRobotPose(){return drivetrain.getRobotPose();}
+    // public so we can get both the current pose and the target pose from the same object
 
     public Pose getGoalPose(){
         return goal;
+    }
+
+    public Pose RobotPoseToTurretPose(Pose robotPose){
+        double x = robotPose.x();
+        double y = robotPose.y();
+        double angle = robotPose.heading();
+        y = y + Math.cos(angle);
+        x = x + Math.sin(angle);
+        return new Pose(x, y);
     }
 
     public Command update = Commands.infinite(() -> {

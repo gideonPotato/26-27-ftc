@@ -35,11 +35,16 @@ public class RobotConstants {
 
         public static double turretHomePower = 0.02;
         public static int turretRunSpeed = 5000;
+        public static double turretKP = 0;
+        public static double turretKI = 0;
+        public static double turretKD = 0;
+        public static double turretKF = 0; // keep this 0, we don't want a constant power being applied
 
         public static double flywheelSpeedDipTolerance = 100;
-
-
-        public static double hoodServoOffset = 0; // i think this is needed, because 0 on the servos is not straight up
+        public static double flywheelKP = 0;
+        public static double flywheelKI = 0;
+        public static double flywheelKD = 0;
+        public static double flywheelKF = 0;
 
         // sensors
         public static double beamBreakDistance = 5; // this should be a value between what the distance sensor reads with no ball, and what it reads with a ball, in millimeters
@@ -49,9 +54,21 @@ public class RobotConstants {
 
     @Configurable
     public static class Conversions {
-        public static double encoderTicksPerTurretDegree = -2.96;
-        public static double servoRangesPerHoodDegree = 0.004; // i lost the value and don't feel like recalculating it :p      also see hoodServoOffset
-        public static double encoderTicksPerFlywheelInch = 3.14606; // this isn't pi. but it's oddly close
+        private static final double encoderTicksPerTurretDegree = -2.96;
+        private static final double encoderTicksPerTurretRadian = Math.toRadians(encoderTicksPerTurretDegree);
+        private static final double servoRangesPerHoodRadian = 0; // i lost the value and don't feel like recalculating it :p      also see hoodServoOffset
+        private static final double encoderTicksPerFlywheelInch = 3.14606; // this isn't pi, but it's oddly close
+        private static final double hoodServoOffset = 0; // i think this is needed, because 0 on the servos is not straight up
+
+        public static int radiansToTurretTicks(double angle){
+            return (int) Math.round(angle * encoderTicksPerTurretRadian);
+        }
+        public static int inchesToFlywheelTicks(double distance) {
+            return (int) Math.round(distance * encoderTicksPerFlywheelInch);
+        }
+        public static double hoodRadiansToServoPos(double angle) {
+            return angle * servoRangesPerHoodRadian + hoodServoOffset;
+        }
     }
 
     @Configurable
@@ -63,6 +80,8 @@ public class RobotConstants {
 
         public static double turretHeight = 10;
         public static double targetHeight = 59; // this is what i had on desmos, i don't really trust it
+        public static double turretForwardsOffset = -1; // distance the turret is forward from the center of rotation of the robot
+        public static double turretLateralOffset = 0; // same, but sideways (we shouldn't need to set this to something other than zero unless we move the turret)
 
         public static double gravity = 385.8268; // in inches/sec^2
 

@@ -1,6 +1,6 @@
-package org.firstinspires.ftc.teamcode.V2.systems;
+package org.firstinspires.ftc.teamcode.V2.systems.utils;
 
-public class BallCount {
+public final class BallCount {
     public static int balls = 0;
     public void setBallCount(int number) {
         balls = number;

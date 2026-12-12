@@ -6,7 +6,7 @@ import com.qualcomm.hardware.rev.Rev2mDistanceSensor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
-import org.firstinspires.ftc.teamcode.V2.systems.BallCount;
+import org.firstinspires.ftc.teamcode.V2.systems.utils.BallCount;
 import org.firstinspires.ftc.teamcode.V2.systems.utils.RobotConstants.*;
 
 public class BeamBreak {
