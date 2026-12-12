@@ -2,35 +2,37 @@ package org.firstinspires.ftc.teamcode.V2.systems.motors;
 
 import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry;
 
+import com.pedropathing.ivy.Command;
+import com.pedropathing.ivy.commands.Commands;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.qualcomm.robotcore.hardware.VoltageSensor;
+import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.V2.systems.utils.GoalTracker;
 import org.firstinspires.ftc.teamcode.V2.systems.utils.PIDController;
 import org.firstinspires.ftc.teamcode.V2.systems.utils.RobotConstants.*;
 
-import java.util.List;
-
 public class Flywheel {
     private final DcMotorEx motor;
     private final GoalTracker goalTracker;
     private final PIDController controller;
+    private final Servo leftServo, rightServo;
 
     private double hoodPosition;
     private double wheelVelocity;
 
+
     public Flywheel(HardwareMap hardwareMap, GoalTracker goalTracker){
         motor = hardwareMap.get(DcMotorEx.class, DeviceNames.flywheelMotor);
-        List<VoltageSensor> voltageSensors = hardwareMap.getAll(VoltageSensor.class);
-        if (voltageSensors.size() != 1) {
-            telemetry.addData("actually, you were mistaken. there's not one voltage sensor, there are", voltageSensors.size());
-            telemetry.update();
-        }
-        VoltageSensor voltageSensor = voltageSensors.get(0);
-        controller = new PIDController(SubsystemConstants.flywheelKP ,SubsystemConstants.flywheelKI ,SubsystemConstants.flywheelKD ,SubsystemConstants.flywheelKF, voltageSensor);
+        leftServo = hardwareMap.get(Servo.class, DeviceNames.leftHoodServo);
+        rightServo = hardwareMap.get(Servo.class, DeviceNames.rightHoodServo);
+        controller = new PIDController(SubsystemConstants.flywheelKP ,SubsystemConstants.flywheelKI ,SubsystemConstants.flywheelKD ,SubsystemConstants.flywheelKF, hardwareMap);
         this.goalTracker = goalTracker;
+    }
+
+    private void reloadPIDValues(){
+        controller.updateConstants(SubsystemConstants.flywheelKP, SubsystemConstants.flywheelKI, SubsystemConstants.flywheelKD, SubsystemConstants.flywheelKF);
     }
 
     // evil and intimidating calculations
@@ -54,7 +56,7 @@ public class Flywheel {
         return TrajectoryParams.finalSlope;
     }
 
-    private void getFlywheelSpeedAndAngle(){
+    private void getFlywheelSpeedAndAngleAndAlsoRunThingsThisNameIsFarTooLong(){
         double x = horizontalDistance();
         double y = verticalDistance();
         double m = scoringSlope();
@@ -74,6 +76,19 @@ public class Flywheel {
             // same as above
             telemetry.addLine("hood can't go that far, is less than " + SubsystemConstants.minHoodServoPosition);
         }
+        actuateMotors();
         telemetry.update();
     }
+
+    private void actuateMotors(){
+        double wheelSpeedError = wheelVelocity - motor.getVelocity();
+        double wheelPower = controller.returnPower(wheelSpeedError);
+        motor.setPower(wheelPower);
+        leftServo.setPosition(hoodPosition);
+        rightServo.setPosition(1 - hoodPosition);
+    }
+
+    public Command runLauncher = Commands.infinite(this::getFlywheelSpeedAndAngleAndAlsoRunThingsThisNameIsFarTooLong);
+
+    public Command reloadPidValues = Commands.instant(this::reloadPIDValues);
 }

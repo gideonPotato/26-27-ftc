@@ -1,14 +1,11 @@
 package org.firstinspires.ftc.teamcode.V2.systems.motors;
 
-import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry;
-
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.commands.Commands;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.qualcomm.robotcore.hardware.VoltageSensor;
 
 import org.firstinspires.ftc.teamcode.V2.systems.utils.GoalTracker;
 import org.firstinspires.ftc.teamcode.V2.systems.utils.PIDController;
@@ -25,13 +22,7 @@ public class Turret {
         this.goalTracker = goalTracker;
         motor = hardwareMap.get(DcMotorEx.class, DeviceNames.turretMotor);
         // todo: home/reset encoder here
-        List<VoltageSensor> voltageSensors = hardwareMap.getAll(VoltageSensor.class);
-        if (voltageSensors.size() != 1) {
-            telemetry.addData("actually, you were mistaken. there's not one voltage sensor, there are", voltageSensors.size());
-            telemetry.update();
-        }
-        VoltageSensor voltageSensor = voltageSensors.get(0);
-        controller = new PIDController(SubsystemConstants.turretKP, SubsystemConstants.turretKI, SubsystemConstants.turretKD, SubsystemConstants.turretKF, voltageSensor);
+        controller = new PIDController(SubsystemConstants.turretKP, SubsystemConstants.turretKI, SubsystemConstants.turretKD, SubsystemConstants.turretKF, hardwareMap);
         motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
     }
 

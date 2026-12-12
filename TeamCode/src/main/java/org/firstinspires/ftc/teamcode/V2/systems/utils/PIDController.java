@@ -1,7 +1,12 @@
 package org.firstinspires.ftc.teamcode.V2.systems.utils;
 
+import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry;
+
+import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.VoltageSensor;
 import com.qualcomm.robotcore.util.ElapsedTime;
+
+import java.util.List;
 
 public class PIDController {
     private double kP, kI, kD, kF;
@@ -11,9 +16,10 @@ public class PIDController {
     private final ElapsedTime time = new ElapsedTime();
     private final VoltageSensor voltageSensor;
 
-    public PIDController(double kP, double kI, double kD, double kF, VoltageSensor voltageSensor){
+    public PIDController(double kP, double kI, double kD, double kF, HardwareMap hardwareMap){
         updateConstants(kP, kI, kD, kF);
-        this.voltageSensor = voltageSensor;
+        List<VoltageSensor> voltageSensors = hardwareMap.getAll(VoltageSensor.class);
+        this.voltageSensor = voltageSensors.get(0);
     }
 
     public void updateConstants(double p, double i, double d, double f){
