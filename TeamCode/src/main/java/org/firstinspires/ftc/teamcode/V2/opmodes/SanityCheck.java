@@ -53,6 +53,7 @@ public class SanityCheck extends LinearOpMode {
         Scheduler.schedule(goalTracker.update);
         Scheduler.schedule(turret.runTurret);
         Scheduler.schedule(launcher.runLauncher);
+        Scheduler.schedule(panelsThing.updatePanels());
 
         while (opModeIsActive()){
             Scheduler.execute();
@@ -79,7 +80,6 @@ public class SanityCheck extends LinearOpMode {
 
     private void manageTelemetry(){
         Pose robotPose = drivetrain.getRobotPose();
-        panelsThing.drawBobot();
 
         telemetry.addData("ball count", BallCount.balls);
         telemetry.addData("drivetrain position", robotPose);

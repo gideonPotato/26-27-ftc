@@ -1,6 +1,8 @@
 package org.firstinspires.ftc.teamcode.V2.systems.motors
 
 import com.bylazar.field.PanelsField
+import com.pedropathing.ivy.Command
+import com.pedropathing.ivy.commands.Commands
 import com.pedropathing.math.Pose
 import org.firstinspires.ftc.teamcode.V2.systems.utils.GoalTracker
 import org.firstinspires.ftc.teamcode.V2.systems.utils.RobotConstants.*
@@ -57,5 +59,9 @@ class PanelsThing constructor(val goalTracker: GoalTracker, val turret: Turret){
         drawRobot(robotPose)
         drawTurret(turretPose)
         panelsField.update()
+    }
+
+    fun updatePanels(): Command{
+        return Commands.infinite { drawBobot() }
     }
 }
