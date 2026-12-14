@@ -11,7 +11,7 @@ import org.firstinspires.ftc.teamcode.V2.systems.utils.RobotConstants.*;
 
 public class BeamBreak {
     Rev2mDistanceSensor sensor;
-    private boolean triggerLatch = false;
+    private boolean ballWasPresent = false;
 
     public BeamBreak(HardwareMap hardwareMap) {
         sensor = hardwareMap.get(Rev2mDistanceSensor.class, DeviceNames.transferBeamBreak);
@@ -22,14 +22,11 @@ public class BeamBreak {
     }
 
     private void countBalls() {
-        if (sensor.getDistance(DistanceUnit.CM) < SubsystemConstants.beamBreakDistance) {
-            if (!triggerLatch) {
-                incrementBallCount();
-            }
-            triggerLatch = true;
-        } else {
-            triggerLatch = false;
+        boolean ballPresent = sensor.getDistance(DistanceUnit.CM) < SubsystemConstants.beamBreakDistance;
+        if (ballPresent && !ballWasPresent) {
+            incrementBallCount();
         }
+        ballWasPresent = ballPresent;
     }
 
     public Command updateBallCount = Commands.infinite(this::countBalls);

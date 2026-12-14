@@ -21,6 +21,9 @@ public class Launcher {
     private double hoodPosition;
     private double wheelVelocity;
 
+    private double previousVelocity = 0;
+    private boolean dipAlreadyCounted = false;
+
 
     public Launcher(HardwareMap hardwareMap, GoalTracker goalTracker){
         motor = hardwareMap.get(DcMotorEx.class, DeviceNames.flywheelMotor);
@@ -82,6 +85,17 @@ public class Launcher {
         motor.setPower(wheelPower);
         leftServo.setPosition(hoodPosition);
         rightServo.setPosition(1 - hoodPosition);
+    }
+
+    private void countBallExits(){
+
+        if (motor.getVelocity() < previousVelocity) {
+            if (motor.getVelocity() < wheelVelocity - SubsystemConstants.flywheelSpeedDipTolerance) {
+                
+            } else dipAlreadyCounted = false;
+        } else dipAlreadyCounted = false;
+
+        previousVelocity = motor.getVelocity();
     }
 
     // TODO: flywheel rpm needs to be used to count balls as they exit

@@ -53,7 +53,6 @@ public class Turret {
         int error = ticks - currentPos;
         double power = controller.returnPower(error);
         motor.setPower(power);
-
     }
 
     public Command runTurret = Commands.infinite(this::moveTurret);

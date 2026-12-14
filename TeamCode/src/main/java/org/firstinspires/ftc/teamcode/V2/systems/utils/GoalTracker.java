@@ -5,7 +5,7 @@ import com.pedropathing.ivy.commands.Commands;
 import com.pedropathing.math.Pose;
 
 import org.firstinspires.ftc.teamcode.V2.systems.utils.RobotConstants.*;
-import org.firstinspires.ftc.teamcode.V2.systems.Drivetrain;
+import org.firstinspires.ftc.teamcode.V2.systems.motors.Drivetrain;
 
 public final class GoalTracker {
     Drivetrain drivetrain;

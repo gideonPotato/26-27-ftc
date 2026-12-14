@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.V2.systems;
+package org.firstinspires.ftc.teamcode.V2.systems.motors;
 
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;

@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.V2.systems.motors.*;
 import org.firstinspires.ftc.teamcode.V2.systems.utils.*;
-import org.firstinspires.ftc.teamcode.V2.systems.Drivetrain;
+import org.firstinspires.ftc.teamcode.V2.systems.motors.Drivetrain;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @TeleOp

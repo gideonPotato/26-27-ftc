@@ -34,7 +34,6 @@ public class RobotConstants {
         public static double transferOut = -.25;
 
         public static double turretHomePower = 0.02;
-        public static int turretRunSpeed = 5000;
         public static double turretKP = 0.0015;
         public static double turretKI = 0;
         public static double turretKD = 0.00004;
