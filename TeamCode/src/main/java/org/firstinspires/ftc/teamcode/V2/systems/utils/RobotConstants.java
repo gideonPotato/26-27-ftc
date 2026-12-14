@@ -52,6 +52,12 @@ public class RobotConstants {
         public static double beamBreakDistance = 5; // this should be a value between what the distance sensor reads with no ball, and what it reads with a ball, in millimeters
 
         public static int maxBalls = 4;
+
+        // for panels
+        public static double robotWidth = 13.5; // get actual values for these later
+        public static double robotLength = 16.5; // not including intake bar
+        public static double frontOffset = 3; // intake bar distance past regular chassis
+        public static double centerCornerDistance = Math.sqrt(Math.pow(robotWidth, 2) + Math.pow(robotLength, 2)) / 2; // if this gets used, it'll be for drawing robot rectangle
     }
 
     public static class Conversions {
@@ -63,6 +69,9 @@ public class RobotConstants {
 
         public static int radiansToTurretTicks(double angle){
             return (int) Math.round(angle * encoderTicksPerTurretRadian);
+        }
+        public static double turretTicksToRadians(double ticks){
+            return ticks / encoderTicksPerTurretRadian;
         }
         public static int inchesToFlywheelTicks(double distance) {
             return (int) Math.round(distance * encoderTicksPerFlywheelInch);

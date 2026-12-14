@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.V2.opmodes;
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Scheduler;
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -22,6 +23,7 @@ public class SanityCheck extends LinearOpMode {
     Transfer transfer;
     Turret turret;
     Launcher launcher;
+    PanelsThing panelsThing;
 
     @Override
     public void runOpMode(){
@@ -36,6 +38,8 @@ public class SanityCheck extends LinearOpMode {
         transfer = new Transfer(hardwareMap);
         turret = new Turret(hardwareMap, goalTracker);
         launcher = new Launcher(hardwareMap, goalTracker);
+
+        panelsThing = new PanelsThing(goalTracker, turret);
 
         Scheduler.reset();
         BallCount.reset();
@@ -74,10 +78,13 @@ public class SanityCheck extends LinearOpMode {
     }
 
     private void manageTelemetry(){
-//        telemetry.addData("ball count", BallCount.balls);
-//        telemetry.addData("drivetrain position", drivetrain.getRobotPose());
-//        telemetry.addData("turret position", goalTracker.RobotPoseToTurretPose(goalTracker.getRobotPose()));
-//        telemetry.addData("goal we're pointing at", goalTracker.getGoalPose());
+        Pose robotPose = drivetrain.getRobotPose();
+        panelsThing.drawBobot();
+
+        telemetry.addData("ball count", BallCount.balls);
+        telemetry.addData("drivetrain position", robotPose);
+        telemetry.addData("turret position", goalTracker.RobotPoseToTurretPose(robotPose));
+        telemetry.addData("goal we're pointing at", goalTracker.getGoalPose());
         telemetry.addData("flywheel speed", launcher.motor.getVelocity());
         telemetry.update();
     }

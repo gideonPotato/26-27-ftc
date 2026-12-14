@@ -55,6 +55,11 @@ public class Turret {
         motor.setPower(power);
     }
 
+    public double getTurretHeading() {
+        double ticks = motor.getCurrentPosition();
+        return Conversions.turretTicksToRadians(ticks);
+    }
+
     public Command runTurret = Commands.infinite(this::moveTurret);
 
     public Command reloadPIDValues = Commands.instant(this::reloadPIDValues);
