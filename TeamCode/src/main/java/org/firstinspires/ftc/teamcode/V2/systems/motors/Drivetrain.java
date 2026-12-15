@@ -23,6 +23,22 @@ public class Drivetrain {
         follower.manual(powers);
     }
 
+    public Command resetPose = Commands.instant(() -> {
+        double lowestError = 999999; // set this really high so that we guaranteed get a better pose
+        Pose currentPose = getRobotPose();
+        Pose bestMatch = currentPose;
+        for (Pose pose: RobotConstants.Poses.resetPoses) {
+            double x = currentPose.x() - pose.x();
+            double y = currentPose.y() - pose.y();
+            double error = Math.sqrt(Math.pow(x, 2) + Math.pow(y, 2)); // maybe update this to consider heading?
+            if (error < lowestError) {
+                bestMatch = pose;
+            }
+        }
+        follower.setPose(bestMatch);
+        follower.update();
+    });
+
     public Command updateFollower = Commands.infinite(() -> follower.update());
 
     public Pose getRobotPose() {

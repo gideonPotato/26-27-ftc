@@ -76,6 +76,10 @@ public class SanityCheck extends LinearOpMode {
             launcher.reloadPidValues.schedule();
             telemetry.addLine("resetting pid values");
         }
+        if (gamepad1.options) {
+            drivetrain.resetPose.schedule();
+            telemetry.addLine("resetting robot Pose");
+        }
     }
 
     private void manageTelemetry(){

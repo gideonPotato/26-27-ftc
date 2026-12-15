@@ -3,6 +3,10 @@ package org.firstinspires.ftc.teamcode.V2.systems.utils;
 import com.bylazar.configurables.annotations.Configurable;
 import com.pedropathing.math.Pose;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Vector;
+
 public class RobotConstants {
     public static class DeviceNames {
         // Motors
@@ -19,6 +23,7 @@ public class RobotConstants {
         public static String transferBeamBreak = "intakeBreak";
         public static String leftTurretLimitSwitch = "leftLimit";
         public static String rightTurretLimitSwitch = "rightLimit";
+        public static String limelight = "limelight";
     }
 
     @Configurable
@@ -52,6 +57,12 @@ public class RobotConstants {
         public static double beamBreakDistance = 5; // this should be a value between what the distance sensor reads with no ball, and what it reads with a ball, in millimeters
 
         public static int maxBalls = 4;
+
+        // limelight
+        public static int ballTrackingPipeline = 0;
+        public static double pollenRadius = 1.4;
+        public static double cameraHeight = ;
+        public static double cameraAngle = ; // how far down the camera is pitched (should be a negative amount of radians)
 
         // for panels
         public static double robotWidth = 13.5; // get actual values for these later
@@ -104,6 +115,8 @@ public class RobotConstants {
         public static Pose blueScoring = new Pose(89, 94);
 
         public static Pose startPose = new Pose(6.8, 8.9, Math.toRadians(90));
+
+        public static List<Pose> resetPoses = List.of(startPose); // add more poses to reset to, probably just corners for now
     }
 
     public enum Alliance {
