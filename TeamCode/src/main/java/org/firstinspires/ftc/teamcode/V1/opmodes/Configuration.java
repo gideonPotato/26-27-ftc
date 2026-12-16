@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 // helper opmode, just displays the position of a few things without running anything, so that we can find conversions
 
-@TeleOp
+//@TeleOp
 public class Configuration extends LinearOpMode {
 
     static double min = .277;
