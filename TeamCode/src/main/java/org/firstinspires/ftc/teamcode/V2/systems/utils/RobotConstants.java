@@ -61,8 +61,8 @@ public class RobotConstants {
         // limelight
         public static int ballTrackingPipeline = 0;
         public static double pollenRadius = 1.4;
-        public static double cameraHeight = ;
-        public static double cameraAngle = ; // how far down the camera is pitched (should be a negative amount of radians)
+        public static double cameraHeight = 0;
+        public static double cameraAngle = 0; // how far down the camera is pitched (should be a negative amount of radians)
 
         // for panels
         public static double robotWidth = 13.5; // get actual values for these later
