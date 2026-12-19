@@ -23,7 +23,7 @@ public class Pollen {
         double elevation = SubsystemConstants.pollenRadius - SubsystemConstants.cameraHeight;
         double bearing = detection.getTargetXDegrees(); // look up what the NoCrosshair version of getTargetXDegrees does, might be better
         double range = elevation / Math.tan(SubsystemConstants.cameraAngle + detection.getTargetYDegrees());
-
+        Pose offsetPose = new Pose();
     }
 
 }
