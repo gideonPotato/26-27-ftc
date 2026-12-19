@@ -7,6 +7,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
+import org.firstinspires.ftc.teamcode.V2.systems.utils.BallCount;
 import org.firstinspires.ftc.teamcode.V2.systems.utils.GoalTracker;
 import org.firstinspires.ftc.teamcode.V2.systems.utils.PIDController;
 import org.firstinspires.ftc.teamcode.V2.systems.utils.RobotConstants.*;
@@ -77,6 +78,7 @@ public class Launcher {
             // same as above
         }
         actuateMotors();
+        countBallExits();
     }
 
     private void actuateMotors(){
@@ -88,12 +90,12 @@ public class Launcher {
     }
 
     private void countBallExits(){
+        boolean meetsThreshold = motor.getVelocity() < previousVelocity && motor.getVelocity() < wheelVelocity - SubsystemConstants.flywheelSpeedDipTolerance;
 
-        if (motor.getVelocity() < previousVelocity) {
-            if (motor.getVelocity() < wheelVelocity - SubsystemConstants.flywheelSpeedDipTolerance) {
-                
-            } else dipAlreadyCounted = false;
-        } else dipAlreadyCounted = false;
+        if (meetsThreshold && !dipAlreadyCounted) {
+            BallCount.balls--;
+        }
+        dipAlreadyCounted = meetsThreshold;
 
         previousVelocity = motor.getVelocity();
     }
